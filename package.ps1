@@ -2,7 +2,7 @@
 #   dist\CombatVFX-Studio-<version>.zip
 #     EffectsStudio\        the studio (exe, data, recipes with examples, sounds folder)
 #     Mods\CombatVFX\       the ModTek mod (dll, mod.json with its settings, empty effects folder)
-#     README.md, docs\GUIDE.md, LICENSE
+#     README.md, docs\*.md, LICENSE
 #   powershell -ExecutionPolicy Bypass -File package.ps1 [-Game <BATTLETECH folder>] [-SkipStudioBuild]
 param(
     [string]$Game = "",
@@ -34,7 +34,7 @@ Copy-Item (Join-Path $root 'Runtime\mod.json') (Join-Path $stage 'Mods\CombatVFX
 Set-Content (Join-Path $stage 'Mods\CombatVFX\effects\README.txt') "Recipe files from the Effects Studio go here. A weapon tagged vfx_<file name> plays <file name>.json." -Encoding utf8
 Copy-Item (Join-Path $root 'README.md') $stage
 Copy-Item (Join-Path $root 'LICENSE') $stage
-Copy-Item (Join-Path $root 'docs\GUIDE.md') (Join-Path $stage 'docs\')
+Copy-Item (Join-Path $root 'docs\*.md') (Join-Path $stage 'docs\')
 
 $zip = Join-Path $root "dist\CombatVFX-Studio-$version.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }

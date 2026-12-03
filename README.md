@@ -21,7 +21,7 @@ A **recipe** starts from one of the game's 47 stock effects and reshapes it with
 
 A **Jets** tab replaces a 'Mech's jump-jet exhaust with one particle emitter placed on its model (built for GN drives, usable for anything), played in the game on chassis tagged `vfx_jets_<name>`.
 
-See **[docs/GUIDE.md](docs/GUIDE.md)** for every layer, field and file.
+See **[docs/GUIDE.md](docs/GUIDE.md)** for every layer, field and file. **[docs/WEAPON-SETUP.md](docs/WEAPON-SETUP.md)** walks through getting an effect onto a weapon, step by step, with a troubleshooting table.
 
 ## What needs what
 | You want | Needs |

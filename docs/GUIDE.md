@@ -132,33 +132,21 @@ Colour fields anywhere in the studio open a full picker on a double-click of the
 
 ## 4. From the studio to the game
 
-1. **Install the mod**: copy `Mods\CombatVFX` into the game's `Mods` folder. It needs ModTek. It does nothing until it
-   finds a recipe and a tagged weapon.
-2. **Assign and install**: Game tab, "Assign to weapons": add the weapon ids the recipe is for (the list covers the
-   vanilla weapons and every mod's), then "Install recipe into Mods\CombatVFX\effects". That is the whole
-   assignment: the recipe file carries its `weapons` list and the mod matches on the weapon's def id. The mod watches
-   the folder and reloads on change, so you can save in the studio with the game running. "Only on these 'Mechs"
-   limits the recipe to chassis ids, so a stock weapon can carry a special effect on one 'Mech and stay stock on all
-   others; a chassis-limited recipe wins over an open one for the same weapon. A weapon tagged
-   `vfx_<recipe>` in its `ComponentTags` plays the recipe too, for mods that prefer tags.
-3. **CAC fields**: "Write the CAC fields into a weapon file" is only for the colour, scale and speed knobs, which
-   CustomAmmoCategories reads from the weapon's own JSON; it leaves a `.bak`. Vanilla weapons need a copy in a mod
-   first.
-4. **CAC fields**: `WeaponEffectID`, `ColorsTable`, `ColorChangeRule`, `ColorSpeedChange`, `ProjectileScale`,
-   `ProjectileSpeedMultiplier` at the top level of the weapon JSON. Only with CustomAmmoCategories installed.
-5. **Test in a mission**: with `FxTestHotkey: true` in the `Settings` block of `Mods\CombatVFX\mod.json` (or the game's test tools on),
-   select a 'Mech, target something, press Ctrl+Shift+E: the most recently saved recipe plays from the 'Mech to the
-   target. Ctrl+Shift+R cycles through the recipes. The mod's log is `Mods\CombatVFX\CombatVFX_log.txt`; it reports
-   recipes loaded, bad files, and the first time each recipe plays.
+**[WEAPON-SETUP.md](WEAPON-SETUP.md)** is the full walk-through: what has to be installed, assigning a recipe by weapon
+id or by tag, limiting it to certain 'Mechs, which parts of a recipe need CustomAmmoCategories, testing with the log
+and the hotkey, shipping recipes with your own mod, and a table of what to check when nothing shows.
 
-Settings live in the `Settings` block of `mod.json`: `FxTestHotkey` (default false), `FxTagPrefix` (default `vfx_`). The rest belong to the
-ballistic deflection system, off unless `DeflectionEnabled` is true; see the comments beside them.
+The short version: Game tab, add the weapons under "Assign to weapons", press "Install recipe into
+Mods\CombatVFX\effects", fire the weapon in a mission.
+
+Settings live in the `Settings` block of `Mods\CombatVFX\mod.json`: `FxTestHotkey` (default false), `FxTagPrefix`
+(default `vfx_`). The rest belong to the ballistic deflection system, off unless `DeflectionEnabled` is true; see the
+comments beside them.
 
 ## 5. Shipping a recipe with your mod
 
-Your mod can carry recipes itself: put them in your own folder and copy them to `Mods\CombatVFX\effects` in your
-install instructions, or depend on CombatVFX in your `mod.json` and ship the files into that folder. Keep the file name
-and the tag in step. Recipes are plain JSON under the MIT licence of this project; what you make is yours.
+See section 9 of [WEAPON-SETUP.md](WEAPON-SETUP.md). Recipes are plain JSON under the MIT licence of this project; what
+you make is yours.
 
 ## 6. Why the studio looks like the game, and where it does not
 
