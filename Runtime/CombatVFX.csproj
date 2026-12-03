@@ -23,13 +23,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Reference Include="CustomComponents">
-			<HintPath>$(BattleTechPath)\Mods\CustomComponents\CustomComponents.dll</HintPath>
-			<Private>false</Private>
-		</Reference>
-	</ItemGroup>
-
-	<ItemGroup>
 		<Reference Include="0Harmony">
 			<HintPath>$(BattleTechPath)\BattleTech_Data\Managed\0Harmony.dll</HintPath>
 			<Private>false</Private>
