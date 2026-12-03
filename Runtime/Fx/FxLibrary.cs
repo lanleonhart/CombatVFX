@@ -48,6 +48,7 @@ namespace CombatVFX.Fx
             if (!_dirty) return;
             _dirty = false;
             _recipes.Clear(); _byWeapon.Clear();
+            FxShared.ForgetRecipes();
             try
             {
                 if (!Directory.Exists(Dir)) { if (!_loggedEmpty) { ModEntry.Log("[Fx] no effects folder at " + Dir + "; recipes from the Effects Studio go there"); _loggedEmpty = true; } Watch(); return; }
@@ -64,6 +65,7 @@ namespace CombatVFX.Fx
                 }
                 ModEntry.Log("[Fx] " + _recipes.Count + " recipes loaded from " + Dir + (_recipes.Count > 0 ? ": " + string.Join(", ", _recipes.Select(kv => kv.Key + (kv.Value.weapons.Count > 0 ? " [" + string.Join(", ", kv.Value.weapons.ToArray()) + (kv.Value.chassis.Count > 0 ? " on " + string.Join(", ", kv.Value.chassis.ToArray()) : "") + "]" : " [tag only]")).OrderBy(k => k).ToArray()) : ""));
                 Watch();
+                if (UnityGameInstance.BattleTechGame?.Combat != null) PreloadPrefabs();   // reloaded mid-mission: ask for any game VFX the new recipes name
             }
             catch (Exception e) { ModEntry.Log("[Fx] recipes: " + e.Message); }
         }

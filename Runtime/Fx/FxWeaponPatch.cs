@@ -46,6 +46,7 @@ namespace CombatVFX.Fx
         /// <summary>The recipe behind a weapon effect, remembered per effect instance; null (and remembered) when it has none.</summary>
         internal static FxRecipe RecipeOf(WeaponEffect fx, out bool known)
         {
+            FxLibrary.EnsureLoaded();                                         // a changed effects folder reloads here and forgets the answers below
             int id = fx.GetInstanceID();
             FxRecipe r;
             if (_recipeOf.TryGetValue(id, out r)) { known = true; return r; }
@@ -58,7 +59,9 @@ namespace CombatVFX.Fx
             return _recipeOf[id];
         }
 
-        internal static void ForgetRecipes() { _recipeOf.Clear(); }
+        /// <summary>After the effects folder reloads: every weapon asks again, so a recipe installed or changed mid-mission reaches
+        /// weapons that already fired.</summary>
+        internal static void ForgetRecipes() { _recipeOf.Clear(); NotOurs.Clear(); }
 
         internal static void Clear()
         {
@@ -87,6 +90,7 @@ namespace CombatVFX.Fx
         {
             try
             {
+                FxLibrary.EnsureLoaded();                                     // one bool check unless the folder changed
                 int id = __instance.GetInstanceID();
                 if (FxShared.NotOurs.Contains(id) || FxShared.Played.Contains(id)) return;
                 FxReflect.Ensure();

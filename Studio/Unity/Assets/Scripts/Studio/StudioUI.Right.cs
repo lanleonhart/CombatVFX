@@ -318,6 +318,7 @@ namespace EffectsStudio
                     lock (Weapons.Defs)
                         foreach (WeaponDefs.Def d in Weapons.Defs)
                         {
+                            if (d.Mod == "vanilla") continue;   // the game's own files: never written (WeaponDefs.Apply refuses them too)
                             if (d.Id.IndexOf(_weaponFilter, StringComparison.OrdinalIgnoreCase) < 0 && d.Name.IndexOf(_weaponFilter, StringComparison.OrdinalIgnoreCase) < 0) continue;
                             if (++n > 12) { GUILayout.Label("… type more to narrow the list", _small); break; }
                             if (GUILayout.Button(d.Label, d == _weaponPick ? _btnOn : _btn)) _weaponPick = d;

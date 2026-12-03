@@ -70,6 +70,9 @@ namespace EffectsStudio
         /// <summary>Write the recipe into a weapon file. Returns what was done.</summary>
         public static string Apply(Recipe r, string file)
         {
+            // the game's own data folder: an edit there reaches every career and is undone by a Steam file check or update
+            if (file.Replace('\\', '/').IndexOf("/StreamingAssets/", StringComparison.OrdinalIgnoreCase) >= 0)
+                throw new InvalidOperationException("that is one of the game's own files; copy it into a mod and write into the copy");
             string s = File.ReadAllText(file);
             File.Copy(file, file + ".bak", true);
             var ci = CultureInfo.InvariantCulture;

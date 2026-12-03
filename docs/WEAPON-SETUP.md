@@ -159,9 +159,10 @@ top of the weapon's own effect and colour until the weapon file carries the CAC 
 }
 ```
 
-Vanilla weapon files are in the game's data folder. The studio's list shows them too (marked `vanilla`), and writing
-into one edits the game's own file: every career sees the change, and Steam's file check or a game update puts the
-original back. Copy the weapon's JSON into a mod first and write into the copy (it shows under the mod's name).
+Vanilla weapon files are in the game's data folder, and the studio does not write there: an edit to one would reach
+every career, and Steam's file check or a game update would put the original back. The write list shows only weapon
+files under `Mods`. To give a vanilla weapon the CAC fields, copy its JSON into a mod first and write into the copy (it
+shows under the mod's name).
 
 Without CAC installed these fields are ignored and everything CombatVFX plays still works.
 
@@ -198,18 +199,19 @@ most recently written recipe from the selected 'Mech to the target (or 200 m ahe
 cycles which recipe the key plays. This plays the recipe's layers only, with no weapon involved, so it shows the look,
 not whether the assignment works.
 
-**Changing recipes while the game runs.** The mod watches the effects folder and reloads it when a file changes.
-Today the reload reaches:
+**Changing recipes while the game runs.** The mod watches the effects folder and reloads it when a file is added,
+changed or removed, so you can install from the studio with a mission open. Every weapon then asks again on its next
+shot: a new recipe reaches weapons that already fired as stock, and every part of a changed recipe (layers, base
+settings, colour matching, component tweaks, assignment) applies from the next shot. A shot already in the air finishes
+as it started.
 
-- layer changes to a recipe a weapon is already playing: the next shot uses them;
-- weapons that have not fired yet in this mission.
+Two exceptions:
 
-It does not reach, until the next mission:
-
-- a weapon that already fired as stock in this mission (it is remembered as having no recipe);
-- base settings, colour matching and component tweaks of a recipe a weapon already played;
-- game VFX and game-part layers that name an effect no recipe used at mission start (those effects are loaded when the
-  mission starts).
+- A game VFX or game-part layer naming an effect that no recipe used before is loaded by the game after the reload, so
+  it can be missing from the first shot and shows from the next one.
+- Base settings are written onto the weapon's effect when it fires and are not undone during a mission. A changed
+  value applies from the next shot, but setting a value back to stock, or removing a recipe that had base settings,
+  leaves the last value on that weapon until the next mission.
 
 ## 9. Shipping recipes with your own mod
 
@@ -245,9 +247,9 @@ Jets recipes from the studio's **Jets** tab work the same way with their own fol
 | `0 recipes loaded` | the file is not in `Mods\CombatVFX\effects`, or is in a sub-folder | press Install in the studio, or move the file |
 | `bad recipe` | broken JSON | re-install from the studio, or fix the file by hand |
 | The recipe is listed but never plays | the weapon id is a different variant, the chassis list excludes this 'Mech, or the tag does not match the file name | compare the weapon's `Description.Id` with the recipe's `weapons` list; check `chassis`; check the tag against the file name |
-| Installed during a mission, weapon still stock | the weapon fired before the recipe arrived (section 8) | start the next mission |
+| Installed during a mission, weapon still stock | the file did not land in the effects folder, or the shot was already in the air | check for `[Fx] … recipes loaded` after the install, then fire again |
 | Layers play, but the colour, size or base effect is stock | those parts are CAC fields in the weapon file | section 6 |
 | Layers play on top of the stock shot | `hideStock` is off | Game tab, "Hide the stock projectile", then Install again |
-| A game-VFX layer is missing in the game but shows in the studio | the effect was not loaded at mission start | start the next mission |
+| A game-VFX layer is missing in the game but shows in the studio | the game was still loading that effect (section 8) | fire again |
 | The effect is on 'Mechs it should not be on | the recipe has no chassis list, or the weapon is matched by tag | add the chassis (section 5) |
 | A sound from the studio does not play | recipe sounds are studio only | no fix; the game's sounds are Wwise events |
