@@ -12,7 +12,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     public partial class StudioUI : MonoBehaviour
     {

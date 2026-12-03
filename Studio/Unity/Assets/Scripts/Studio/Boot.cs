@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     public class Boot : MonoBehaviour
     {
@@ -36,7 +36,7 @@ namespace GNFX
             if (!string.IsNullOrEmpty(Assets.Error)) Debug.Log("[Studio] index error: " + Assets.Error);
 
             _rig = gameObject.AddComponent<SceneRig>();
-            _rig.Assets = Assets; _rig.Ground = Resources.Load<Material>("GNFX_Ground"); _rig.Sky = Resources.Load<Material>("GNFX_Sky");
+            _rig.Assets = Assets; _rig.Ground = Resources.Load<Material>("VFX_Ground"); _rig.Sky = Resources.Load<Material>("VFX_Sky");
             _rig.Backdrop = Config.backdrop;
             _rig.Build();
             _rig.Cam.gameObject.AddComponent<Bloom>();
@@ -44,7 +44,7 @@ namespace GNFX
             StockEffectPlayer stock = NewStock(), stock2 = NewStock();
             RecipePlayer recipes = NewRecipes(audio), recipes2 = NewRecipes(audio);
             recipes.Stock = stock; recipes2.Stock = stock2;
-            var jets = gameObject.AddComponent<JetsPlayer>(); jets.Assets = Assets; jets.Additive = Resources.Load<Material>("GNFX_Additive"); jets.Blended = Resources.Load<Material>("GNFX_Blended");
+            var jets = gameObject.AddComponent<JetsPlayer>(); jets.Assets = Assets; jets.Additive = Resources.Load<Material>("VFX_Additive"); jets.Blended = Resources.Load<Material>("VFX_Blended");
             _rig.Follow = () => recipes.TrackPos ?? stock.TrackPos;
             PlaceDefaultMechs();
             Debug.Log("[Studio] mechs placed: " + _rig.ShooterId + " -> " + _rig.TargetId + ", muzzle " + _rig.Muzzle + ", impact " + _rig.Impact);
@@ -72,8 +72,8 @@ namespace GNFX
         private RecipePlayer NewRecipes(Sounds audio)
         {
             var r = gameObject.AddComponent<RecipePlayer>();
-            r.Additive = Resources.Load<Material>("GNFX_Additive"); r.Unlit = Resources.Load<Material>("GNFX_Unlit"); r.Blended = Resources.Load<Material>("GNFX_Blended");
-            r.Lit = Resources.Load<Material>("GNFX_Ground"); r.Assets = Assets; r.Audio = audio;
+            r.Additive = Resources.Load<Material>("VFX_Additive"); r.Unlit = Resources.Load<Material>("VFX_Unlit"); r.Blended = Resources.Load<Material>("VFX_Blended");
+            r.Lit = Resources.Load<Material>("VFX_Ground"); r.Assets = Assets; r.Audio = audio;
             return r;
         }
 

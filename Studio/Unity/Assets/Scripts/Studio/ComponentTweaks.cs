@@ -6,7 +6,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     [Serializable]
     public class ComponentTweak

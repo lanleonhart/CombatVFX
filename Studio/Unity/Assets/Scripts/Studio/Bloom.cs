@@ -4,7 +4,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     [RequireComponent(typeof(Camera))]
     public class Bloom : MonoBehaviour
@@ -19,7 +19,7 @@ namespace GNFX
             if (!On) { Graphics.Blit(src, dst); return; }
             if (_m == null)
             {
-                Shader s = Shader.Find("GNFX/Bloom");
+                Shader s = Shader.Find("EffectsStudio/Bloom");
                 if (s == null) { Graphics.Blit(src, dst); return; }
                 _m = new Material(s);
             }

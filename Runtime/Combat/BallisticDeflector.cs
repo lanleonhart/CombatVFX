@@ -39,7 +39,7 @@ namespace CombatVFX.Combat
     //    Assault  >75T  — 1.70× chance,  8% dmg fraction
     //
     //  Missiles excluded — standard impact retained.
-    //  Beams/energy excluded — handled by GN Field or ignored.
+    //  Beams/energy excluded — left to the laser reflector or ignored.
     // ──────────────────────────────────────────────────────────────────────────
 
     internal static class DeflectorShared

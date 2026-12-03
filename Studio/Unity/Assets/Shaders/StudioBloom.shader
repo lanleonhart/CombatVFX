@@ -1,6 +1,6 @@
 // Bloom for the Effects Studio: pass 0 keeps what is brighter than the threshold (soft knee), pass 1 is a 9-tap
 // gaussian along _Offset, pass 2 adds _Bloom × _Intensity onto the source.
-Shader "GNFX/Bloom"
+Shader "EffectsStudio/Bloom"
 {
     Properties
     {

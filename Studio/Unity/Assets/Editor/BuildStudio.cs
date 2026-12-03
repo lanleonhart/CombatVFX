@@ -12,26 +12,26 @@ public static class BuildStudio
     public static void Build()
     {
         Directory.CreateDirectory("Assets/Resources");
-        Material("GNFX_Additive", "Legacy Shaders/Particles/Additive");
-        Material("GNFX_Blended", "Legacy Shaders/Particles/Alpha Blended");
-        Material("GNFX_Unlit", "Unlit/Color");
+        Material("VFX_Additive", "Legacy Shaders/Particles/Additive");
+        Material("VFX_Blended", "Legacy Shaders/Particles/Alpha Blended");
+        Material("VFX_Unlit", "Unlit/Color");
         // Shaders the game's effect materials reference; a built-in shader ships in the player only when something uses it.
-        Material("GNFX_AdditiveSoft", "Legacy Shaders/Particles/Additive (Soft)");
-        Material("GNFX_Premultiply", "Legacy Shaders/Particles/Alpha Blended Premultiply");
-        Material("GNFX_Multiply", "Legacy Shaders/Particles/Multiply");
-        Material("GNFX_UnlitTransparent", "Unlit/Transparent");
-        Material("GNFX_Bloom", "GNFX/Bloom");
-        Material("GNFX_Sky", "Skybox/Procedural");
-        Material("GNFX_Ground", "Standard");
+        Material("VFX_AdditiveSoft", "Legacy Shaders/Particles/Additive (Soft)");
+        Material("VFX_Premultiply", "Legacy Shaders/Particles/Alpha Blended Premultiply");
+        Material("VFX_Multiply", "Legacy Shaders/Particles/Multiply");
+        Material("VFX_UnlitTransparent", "Unlit/Transparent");
+        Material("VFX_Bloom", "EffectsStudio/Bloom");
+        Material("VFX_Sky", "Skybox/Procedural");
+        Material("VFX_Ground", "Standard");
         AssetDatabase.SaveAssets();
 
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         var go = new GameObject("Studio");
-        go.AddComponent<GNFX.Boot>();
+        go.AddComponent<EffectsStudio.Boot>();
         EditorSceneManager.SaveScene(scene, "Assets/Studio.unity");
 
         PlayerSettings.productName = "Effects Studio";
-        PlayerSettings.companyName = "GN Wars";
+        PlayerSettings.companyName = "CombatVFX";
         PlayerSettings.runInBackground = true;
         PlayerSettings.colorSpace = ColorSpace.Linear;
         PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
@@ -55,7 +55,7 @@ public static class BuildStudio
         Shader sh = Shader.Find(shader);
         if (sh == null) { Debug.LogError("[BuildStudio] shader not found: " + shader); return; }
         var m = new Material(sh);
-        if (name == "GNFX_Ground") { m.color = new Color(0.55f, 0.55f, 0.5f); m.SetFloat("_Glossiness", 0.1f); }
+        if (name == "VFX_Ground") { m.color = new Color(0.55f, 0.55f, 0.5f); m.SetFloat("_Glossiness", 0.1f); }
         AssetDatabase.CreateAsset(m, path);
     }
 }

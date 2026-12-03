@@ -3,7 +3,7 @@
 // the shot fast until the wanted moment and pauses there; seeking backward re-fires first (the caller does that).
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     public static class Playback
     {

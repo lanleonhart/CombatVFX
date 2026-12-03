@@ -1,4 +1,4 @@
-// Jets: replaces a 'Mech's jump-jet exhaust with GN particles from one emitter placed on the model. The emitter hangs
+// Jets: replaces a 'Mech's jump-jet exhaust with particles from one emitter placed on the model. The emitter hangs
 // off a bone of the loaded prefab at an offset, breathes a faint idle stream, and bursts when the 'Mech jumps. The
 // stock jet components (chrPrfComp_<base>_<location>_jumpjet, attached by the game to the cockpit and calf bones) can
 // be shown for reference or removed. Saved as a jets recipe the CombatVFX mod plays on chassis tagged vfx_jets_<name>.
@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     [Serializable]
     public class JetsRecipe
@@ -65,7 +65,7 @@ namespace GNFX
             return m.Success ? m.Groups[1].Value : null;
         }
 
-        /// <summary>Attach to a 'Mech (the stage's shooter), find the stock jets, build the GN emitter.</summary>
+        /// <summary>Attach to a 'Mech (the stage's shooter), find the stock jets, build the emitter.</summary>
         public void Attach(GameObject mech, string mechId)
         {
             Clear();
@@ -105,7 +105,7 @@ namespace GNFX
             if (_root != null) Destroy(_root); _root = null; _glow = null; _sparks = _stars = null;
             if (Mech == null) return;
             _bone = Find(Mech, Recipe.bone) ?? Mech.transform;
-            _root = new GameObject("GN emitter"); _root.transform.SetParent(_bone, false);
+            _root = new GameObject("Jets emitter"); _root.transform.SetParent(_bone, false);
             _root.transform.localPosition = Recipe.offset;
             _root.transform.localRotation = Quaternion.LookRotation(Recipe.direction.sqrMagnitude > 0.001f ? Recipe.direction.normalized : Vector3.back);
             _sparks = MakeSystem("sparks", Recipe.color, Recipe.alt, "soft", 0.55f);
@@ -124,7 +124,7 @@ namespace GNFX
             main.loop = true; main.playOnAwake = false; main.maxParticles = 4000; main.simulationSpace = ParticleSystemSimulationSpace.World;
             main.startSpeed = 0f; main.startLifetime = new ParticleSystem.MinMaxCurve(2.2f * Recipe.lifetime, 4.5f * Recipe.lifetime);
             main.startSize = new ParticleSystem.MinMaxCurve(0.12f * Recipe.size * sizeMul, 0.42f * Recipe.size * sizeMul);
-            main.startColor = new ParticleSystem.MinMaxGradient(GNFX.Recipe.Col(colA), GNFX.Recipe.Col(colB));
+            main.startColor = new ParticleSystem.MinMaxGradient(EffectsStudio.Recipe.Col(colA), EffectsStudio.Recipe.Col(colB));
             main.gravityModifier = -0.04f * Recipe.drift;
             var em = ps.emission; em.enabled = false;
             var col = ps.colorOverLifetime; col.enabled = true;
@@ -175,7 +175,7 @@ namespace GNFX
                 float sz = (1.6f + burstK * 1.4f) * Recipe.glow * pulse;
                 _glow.transform.localScale = new Vector3(sz, sz, 1f);
                 if (cam != null) _glow.transform.rotation = Quaternion.LookRotation(_glow.transform.position - cam.transform.position);
-                Color c = GNFX.Recipe.Col(Recipe.core); c.a = Mathf.Clamp01(k * Recipe.glow);
+                Color c = EffectsStudio.Recipe.Col(Recipe.core); c.a = Mathf.Clamp01(k * Recipe.glow);
                 var m = _glow.GetComponent<Renderer>().material; m.SetColor("_TintColor", new Color(c.r * 0.5f, c.g * 0.5f, c.b * 0.5f, c.a * 0.5f));
                 _glow.SetActive(c.a > 0.01f);
             }

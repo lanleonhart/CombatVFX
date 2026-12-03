@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     public partial class StudioUI
     {

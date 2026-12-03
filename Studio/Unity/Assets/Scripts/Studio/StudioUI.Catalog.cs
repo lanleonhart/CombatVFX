@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     public partial class StudioUI
     {

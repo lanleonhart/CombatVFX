@@ -5,7 +5,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     public static class EffectMods
     {

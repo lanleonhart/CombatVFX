@@ -9,7 +9,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Networking;
 
-namespace GNFX
+namespace EffectsStudio
 {
     public class Sounds : MonoBehaviour
     {

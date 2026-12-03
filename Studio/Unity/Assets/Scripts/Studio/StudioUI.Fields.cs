@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     public partial class StudioUI
     {
@@ -67,7 +67,7 @@ namespace GNFX
             { "shake", new[] { R("start", "Start s", 0, 3), S("anchor", "When", "muzzle", "impact"), R("intensity", "Strength", 0, 20), R("duration", "Duration s", 0.05f, 2) } },
         };
 
-        // GN and vanilla weapon colours, for the palette row
+        // Example and vanilla weapon colours, for the palette row
         private static readonly string[] PALETTE = { "#f00e93", "#d6361a", "#7cf2c8", "#2ad4ff", "#7fd0ff", "#ff3b2f", "#2fff6a", "#ffb060", "#ffd27a", "#9b5cff", "#ffffff", "#ff8a3d" };
 
         // ------------------------------------------------------------------ slider with a typed value

@@ -7,7 +7,7 @@ using System.Globalization;
 using System.Text;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     [Serializable]
     public class ColorEntry

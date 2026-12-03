@@ -5,7 +5,7 @@ using System;
 using System.Globalization;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     public partial class StudioUI
     {

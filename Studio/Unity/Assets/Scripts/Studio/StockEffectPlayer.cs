@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using BattleTech.Rendering;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     public class StockEffectPlayer : MonoBehaviour
     {

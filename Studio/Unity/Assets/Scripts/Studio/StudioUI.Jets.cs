@@ -1,11 +1,11 @@
-// Jets mode: the loaded 'Mech with its stock jump-jet exhausts shown or removed, and one GN particle emitter placed on
+// Jets mode: the loaded 'Mech with its stock jump-jet exhausts shown or removed, and one particle emitter placed on
 // a bone of the model with offset and direction controls, idle stream and jump burst, saved as a jets recipe.
 using System;
 using System.IO;
 using System.Linq;
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     public partial class StudioUI
     {

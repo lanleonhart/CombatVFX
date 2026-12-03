@@ -1,4 +1,4 @@
-// Jets recipes in the game: a 'Mech whose chassis carries the tag vfx_jets_<recipe> gets one GN particle emitter on a
+// Jets recipes in the game: a 'Mech whose chassis carries the tag vfx_jets_<recipe> gets one particle emitter on a
 // bone of its model (the Effects Studio's Jets tab writes the recipe), breathing an idle stream and bursting when the
 // 'Mech jumps. With hideStock the game's own jump-jet exhausts are stopped as soon as the game starts them.
 using System;
@@ -95,7 +95,7 @@ namespace CombatVFX.Fx
         }
     }
 
-    /// <summary>The GN emitter on one 'Mech: idle stream, jump burst, drive glow.</summary>
+    /// <summary>The jets emitter on one 'Mech: idle stream, jump burst, drive glow.</summary>
     public class FxJetEmitter : MonoBehaviour
     {
         public JetsRecipe Recipe;
@@ -192,7 +192,7 @@ namespace CombatVFX.Fx
         }
     }
 
-    /// <summary>When a 'Mech's model is set up, give it its GN emitter if its chassis asks for one.</summary>
+    /// <summary>When a 'Mech's model is set up, give it its jets emitter if its chassis asks for one.</summary>
     [HarmonyPatch(typeof(MechRepresentation), "Init", new[] { typeof(Mech), typeof(Transform), typeof(bool) })]
     internal static class MechRepresentation_Init_Jets
     {

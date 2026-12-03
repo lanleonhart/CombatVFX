@@ -3,7 +3,7 @@
 // alone, so a white-hot core stays white. Works on the studio's swapped materials through ShaderFix's remembered bases.
 using UnityEngine;
 
-namespace GNFX
+namespace EffectsStudio
 {
     public static class Recolor
     {
