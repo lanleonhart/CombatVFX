@@ -1,7 +1,7 @@
 // Plays a recipe when a weapon tagged vfx_<recipe> fires: a postfix on WeaponEffect.Update that leaves on a hash
 // lookup for every effect that is not ours, and on the first Firing frame reads the effect's start and end points and
 // starts an FxPlayer. With hideStock the stock projectile object is kept inactive for the shot; damage still flows
-// through the stock effect. A hotkey (the game's test tools on, or FxTestHotkey in settings.json) plays the most
+// through the stock effect. A hotkey (the game's test tools on, or FxTestHotkey in mod.json) plays the most
 // recently saved recipe from the selected 'Mech to its target so a recipe can be tuned against a live mission.
 using System;
 using System.Collections.Generic;
@@ -234,7 +234,7 @@ namespace CombatVFX.Fx
     }
 
     /// <summary>Ctrl+Shift+E plays the most recently saved recipe from the selected 'Mech to its target (or 200 m ahead);
-    /// Ctrl+Shift+R cycles which recipe the hotkey plays. With the game's test tools on, or FxTestHotkey: true in settings.json.</summary>
+    /// Ctrl+Shift+R cycles which recipe the hotkey plays. With the game's test tools on, or FxTestHotkey: true in mod.json.</summary>
     public class FxTestHotkey : MonoBehaviour
     {
         private static FxTestHotkey _instance;

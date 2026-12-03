@@ -1,7 +1,7 @@
 # Builds the studio and the runtime and writes one zip anyone can unzip and use:
 #   dist\CombatVFX-Studio-<version>.zip
 #     EffectsStudio\        the studio (exe, data, recipes with examples, sounds folder)
-#     Mods\CombatVFX\       the ModTek mod (dll, mod.json, settings.json, empty effects folder)
+#     Mods\CombatVFX\       the ModTek mod (dll, mod.json with its settings, empty effects folder)
 #     README.md, docs\GUIDE.md, LICENSE
 #   powershell -ExecutionPolicy Bypass -File package.ps1 [-Game <BATTLETECH folder>] [-SkipStudioBuild]
 param(
@@ -29,7 +29,6 @@ Get-ChildItem (Join-Path $root 'Studio\build') | Where-Object { $_.Name -notin @
 New-Item -ItemType Directory -Force (Join-Path $stage 'EffectsStudio\recipes\sounds') | Out-Null
 Copy-Item (Join-Path $root 'Runtime\bin\Release\net472\CombatVFX.dll') (Join-Path $stage 'Mods\CombatVFX\')
 Copy-Item (Join-Path $root 'Runtime\mod.json') (Join-Path $stage 'Mods\CombatVFX\')
-Copy-Item (Join-Path $root 'Runtime\settings.json') (Join-Path $stage 'Mods\CombatVFX\')
 Set-Content (Join-Path $stage 'Mods\CombatVFX\effects\README.txt') "Recipe files from the Effects Studio go here. A weapon tagged vfx_<file name> plays <file name>.json." -Encoding utf8
 Copy-Item (Join-Path $root 'README.md') $stage
 Copy-Item (Join-Path $root 'LICENSE') $stage

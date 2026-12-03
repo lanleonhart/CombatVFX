@@ -12,7 +12,7 @@ using Newtonsoft.Json.Linq;
 
 namespace CombatVFX.Fx
 {
-    /// <summary>The recipe player's own settings, read from the mod's settings.json; all optional.</summary>
+    /// <summary>The recipe player's own settings, read from the Settings block of the mod's mod.json; all optional.</summary>
     internal static class FxSettings
     {
         internal static bool TestHotkey;          // Ctrl+Shift+E plays a recipe from the selected 'Mech even without the game's test tools

@@ -146,13 +146,13 @@ Colour fields anywhere in the studio open a full picker on a double-click of the
    first.
 4. **CAC fields**: `WeaponEffectID`, `ColorsTable`, `ColorChangeRule`, `ColorSpeedChange`, `ProjectileScale`,
    `ProjectileSpeedMultiplier` at the top level of the weapon JSON. Only with CustomAmmoCategories installed.
-5. **Test in a mission**: with `FxTestHotkey: true` in `Mods\CombatVFX\settings.json` (or the game's test tools on),
+5. **Test in a mission**: with `FxTestHotkey: true` in the `Settings` block of `Mods\CombatVFX\mod.json` (or the game's test tools on),
    select a 'Mech, target something, press Ctrl+Shift+E: the most recently saved recipe plays from the 'Mech to the
    target. Ctrl+Shift+R cycles through the recipes. The mod's log is `Mods\CombatVFX\CombatVFX_log.txt`; it reports
    recipes loaded, bad files, and the first time each recipe plays.
 
-Settings in `settings.json`: `FxTestHotkey` (default false), `FxTagPrefix` (default `vfx_`). The rest belong to the
-ballistic deflection system; see its comments in the file.
+Settings live in the `Settings` block of `mod.json`: `FxTestHotkey` (default false), `FxTagPrefix` (default `vfx_`). The rest belong to the
+ballistic deflection system; see the comments beside them.
 
 ## 5. Shipping a recipe with your mod
 

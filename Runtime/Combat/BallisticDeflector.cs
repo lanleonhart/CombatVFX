@@ -11,7 +11,7 @@ namespace CombatVFX.Combat
     //  BallisticDeflector
     //
     //  Universal system — applies to every mech in combat, no components needed.
-    //  All tuning lives in settings.json.
+    //  All tuning lives in the Settings block of mod.json.
     //
     //  Deflect chance formula (Proposal A — multiplicative scalars):
     //    chance = BaseDeflectChance
@@ -569,7 +569,7 @@ namespace CombatVFX.Combat
         }
 
         // ── VFX dispatch ──────────────────────────────────────────────────────
-        // VFX tier is determined by weapon damage, matching settings.json thresholds:
+        // VFX tier is determined by weapon damage, matching the mod.json thresholds:
         //   damage < VFXLightMaxDamage  → light (MG-class sparks)
         //   damage >= VFXHeavyMinDamage → heavy (AC20/Gauss shower)
         //   otherwise                  → medium (AC5-10 ricochet)
