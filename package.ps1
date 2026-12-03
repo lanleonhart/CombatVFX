@@ -24,9 +24,11 @@ New-Item -ItemType Directory -Force (Join-Path $stage 'EffectsStudio') | Out-Nul
 New-Item -ItemType Directory -Force (Join-Path $stage 'Mods\CombatVFX\effects') | Out-Null
 New-Item -ItemType Directory -Force (Join-Path $stage 'docs') | Out-Null
 
-# studio: everything in build except logs and this machine's settings
-Get-ChildItem (Join-Path $root 'Studio\build') | Where-Object { $_.Name -notin @('studio.json', 'unity-build.log', 'shots') } | Copy-Item -Destination (Join-Path $stage 'EffectsStudio') -Recurse -Force
+# studio: only the Unity player out of build (build also holds this machine's settings, logs, screenshots and working
+# recipes), then the example recipes tracked in Studio\recipes
+Get-ChildItem (Join-Path $root 'Studio\build') | Where-Object { $_.Name -in @('EffectsStudio.exe', 'EffectsStudio_Data', 'MonoBleedingEdge', 'UnityCrashHandler64.exe') -or $_.Extension -eq '.dll' } | Copy-Item -Destination (Join-Path $stage 'EffectsStudio') -Recurse -Force
 New-Item -ItemType Directory -Force (Join-Path $stage 'EffectsStudio\recipes\sounds') | Out-Null
+Copy-Item (Join-Path $root 'Studio\recipes\*.json') (Join-Path $stage 'EffectsStudio\recipes')
 Copy-Item (Join-Path $root 'Runtime\bin\Release\net472\CombatVFX.dll') (Join-Path $stage 'Mods\CombatVFX\')
 Copy-Item (Join-Path $root 'Runtime\mod.json') (Join-Path $stage 'Mods\CombatVFX\')
 Set-Content (Join-Path $stage 'Mods\CombatVFX\effects\README.txt') "Recipe files from the Effects Studio go here. A weapon tagged vfx_<file name> plays <file name>.json." -Encoding utf8
