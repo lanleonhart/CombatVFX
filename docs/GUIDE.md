@@ -152,7 +152,7 @@ Colour fields anywhere in the studio open a full picker on a double-click of the
    recipes loaded, bad files, and the first time each recipe plays.
 
 Settings live in the `Settings` block of `mod.json`: `FxTestHotkey` (default false), `FxTagPrefix` (default `vfx_`). The rest belong to the
-ballistic deflection system; see the comments beside them.
+ballistic deflection system, off unless `DeflectionEnabled` is true; see the comments beside them.
 
 ## 5. Shipping a recipe with your mod
 

@@ -825,6 +825,7 @@ namespace CombatVFX.Combat
     {
         public static void Postfix(Mech __instance)
         {
+            if (!Settings.Instance.DeflectionEnabled) return;
             try
             {
                 DeflectorShared.AllMechs.Add(__instance);

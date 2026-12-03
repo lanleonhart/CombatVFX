@@ -1,7 +1,7 @@
 {
     "Name": "CombatVFX",
     "Version": "0.3.0",
-    "Description": "Recipe-driven weapon effects from the Effects Studio (drop a recipe into effects\\ and tag a weapon vfx_<recipe>), plus a universal ballistic deflection system. Every mech in combat has a chance to deflect incoming ballistic projectiles based on weapon damage, firing distance, mech weight class, and armor. Rounds that hit the ground may ricochet into nearby mechs. All behaviour tunable in the Settings block of mod.json.",
+    "Description": "Recipe-driven weapon effects from the Effects Studio (drop a recipe into effects\\ and tag a weapon vfx_<recipe>), plus an optional ballistic deflection system (off by default; DeflectionEnabled in Settings). With it on, every mech in combat has a chance to deflect incoming ballistic projectiles based on weapon damage, firing distance, mech weight class, and armor. Rounds that hit the ground may ricochet into nearby mechs. All behaviour tunable in the Settings block of mod.json.",
     "Author": "LanLeonhart",
     "Website": "",
     "Contact": "",
@@ -22,6 +22,8 @@
     "Comment_Settings": "These are the mod's settings; ModTek passes this block to the mod at start-up. Edit them here.",
 
     "Settings": {
+        "Comment_Deflection": "DeflectionEnabled turns on the ballistic deflection system: armoured 'Mechs may deflect ballistic rounds and take only part of the damage, rounds that hit the ground may ricochet into nearby 'Mechs, and lasers glance off 'Mechs carrying a reflective component. It changes damage, so it is off by default. Every setting below FxTagPrefix belongs to it.",
+        "DeflectionEnabled": false,
         "TestMode": false,
 
         "Comment_Fx": "Recipe weapon effects. FxTestHotkey: Ctrl+Shift+E plays the latest recipe from the selected Mech in combat (also on with the game's test tools). FxTagPrefix: the weapon ComponentTag prefix, vfx_<recipe file name>.",

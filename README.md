@@ -3,7 +3,7 @@
 Design weapon effects for BATTLETECH (HBS, 2018) in a standalone editor, then play them in the game with a small ModTek mod.
 
 - **Effects Studio** (`Studio/`) is a Windows app built with the game's own Unity version. It loads the game's real weapon effect prefabs, impact effects and 'Mech models straight from your BATTLETECH install, including CAB packs under `Mods`, so what you see is what the game draws.
-- **CombatVFX** (`Runtime/`) is the ModTek mod that plays your recipes in a mission: drop a recipe file into `Mods\CombatVFX\effects` and tag a weapon `vfx_<recipe>`. It also carries a universal ballistic deflection system (optional, tunable, off by setting the chances to zero).
+- **CombatVFX** (`Runtime/`) is the ModTek mod that plays your recipes in a mission: drop a recipe file into `Mods\CombatVFX\effects` and tag a weapon `vfx_<recipe>`. It also carries an optional ballistic deflection system that changes damage; it is off until you set `DeflectionEnabled: true` in `mod.json`.
 
 A **recipe** starts from one of the game's 47 stock effects and reshapes it with the knobs CustomAmmoCategories reads from a weapon's JSON (colour table, colour rule, projectile scale and speed), then adds layers on top: any part of any stock effect (a laser's charge, a PPC's flash, an autocannon's impact) and 21 drawn kinds: beams, bolts, trails, pulses, helixes, lightning, muzzle flashes, glows, orbs, charge-ups, sprays, shell casings, impact bursts, shock rings, scorch marks, smoke, embers, debris, lights, any of the game's own VFX prefabs, and camera shake.
 

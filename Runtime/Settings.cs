@@ -14,8 +14,9 @@ namespace CombatVFX
 
     public class Settings
     {
+        public bool DeflectionEnabled = false;   // off: no 'Mech is registered, so no deflection, ricochet or laser reflection runs
         public bool TestMode = false;
-        public bool DebugLogging = false;   // per-effect TRACE/DIAG lines in BallisticEffects_log.txt
+        public bool DebugLogging = false;   // per-effect TRACE/DIAG lines in CombatVFX_log.txt
 
         public float DeflectRadius       = 6.5f;
         public float GlancingAngleBonus  = 0.20f;
@@ -94,6 +95,7 @@ namespace CombatVFX
 
                 ModEntry.Log("───────────────────────────────────────────────────────");
                 ModEntry.Log("[BESettings] Configuration loaded:");
+                ModEntry.Log($"  DeflectionEnabled    : {s.DeflectionEnabled}");
                 ModEntry.Log($"  TestMode             : {s.TestMode}");
                 ModEntry.Log($"  DeflectRadius        : {s.DeflectRadius:F1}m");
                 ModEntry.Log($"  BaseDeflectChance    : {s.BaseDeflectChance:F2}");
