@@ -38,6 +38,10 @@ Copy-Item (Join-Path $root 'docs\*.md') (Join-Path $stage 'docs\')
 
 $zip = Join-Path $root "dist\CombatVFX-Studio-$version.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
-Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -CompressionLevel Optimal
+# Windows' own bsdtar, not Compress-Archive: PowerShell 5.1's writes backslash paths, which Linux, Mac and Proton
+# unzip as flat files named "EffectsStudio\EffectsStudio_Data\..." instead of folders
+& "$env:SystemRoot\System32\tar.exe" -a -c -f $zip -C $stage (Get-ChildItem $stage).Name
+if ($LASTEXITCODE -ne 0) { throw "zip failed" }
+if (& "$env:SystemRoot\System32\tar.exe" -t -f $zip | Where-Object { $_ -like '*\*' }) { throw "zip has backslash paths" }
 Remove-Item $stage -Recurse -Force
 Write-Host "Wrote $zip ($([Math]::Round((Get-Item $zip).Length / 1MB)) MB)"
